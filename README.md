@@ -9,7 +9,6 @@ Python standard library on the back end, plain HTML/JS on the front end.
 ```bash
 python app.py                      # opens http://127.0.0.1:8765
 pip install -r requirements-dev.txt && python -m pytest    # tests
-docker build -t pincode-bites . && docker run -p 8765:8765 -e PB_CONTACT=you@example.com pincode-bites
 ```
 
 Set `PB_CONTACT` to your email. The Nominatim usage policy asks for an identifying User-Agent.
@@ -17,7 +16,7 @@ Set `PB_CONTACT` to your email. The Nominatim usage policy asks for an identifyi
 ## How it works
 
 ```
-Browser ──GET /api/search?pincode=412307──► app.py
+Browser ──GET /api/search?pincode=(Pin Code Ex- 560035)──► app.py
                                               │ validate  ^[1-9][0-9]{5}$
                                               ▼
                                    RESULT_CACHE (TTL, single-flight, stale-if-error)
@@ -48,8 +47,8 @@ Browser ──GET /api/search?pincode=412307──► app.py
 
 ## Endpoints
 
-- `GET /api/search?pincode=412307` returns JSON. Headers: `X-Cache: HIT|MISS|STALE`, `Age`.
-- `GET /api/export?pincode=412307&format=csv|json` downloads the file.
+- `GET /api/search?pincode=(Pin Code Ex- 560035)` returns JSON. Headers: `X-Cache: HIT|MISS|STALE`, `Age`.
+- `GET /api/export?pincode=(Pin Code Ex- 560035)&format=csv|json` downloads the file.
 - `GET /health` returns cache statistics.
 
 ## Configuration

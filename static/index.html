@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pincode Bites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="/static/styles.css?v=5">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">◉</span>
+      <div>
+        <p class="kicker">India · OpenStreetMap</p>
+        <h1>Pincode Bites</h1>
+      </div>
+    </div>
+    <p class="lede">Type a 6-digit pincode. We list restaurants and fast food mapped in that area, with details you can filter, map, and download.</p>
+  </header>
+
+  <main>
+    <form id="search-form" class="search-card" autocomplete="off">
+      <label for="pincode">Pincode</label>
+      <div class="row">
+        <input id="pincode" name="pincode" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" placeholder="412307" required>
+        <button type="submit" id="search-btn">Find places</button>
+      </div>
+      <p class="hint">No API key needed. A search can take 10–40 seconds the first time; repeat searches are instant.</p>
+      <div id="recent" class="recent" hidden></div>
+    </form>
+
+    <section id="status" class="status" hidden></section>
+
+    <section id="results" class="results" hidden>
+      <div class="toolbar">
+        <div>
+          <h2 id="place-title"></h2>
+          <p id="place-meta" class="meta"></p>
+          <p id="place-warn" class="warn" hidden></p>
+        </div>
+        <div class="downloads">
+          <a id="dl-csv" class="btn ghost">Download CSV</a>
+          <a id="dl-json" class="btn ghost">Download JSON</a>
+        </div>
+      </div>
+
+      <div id="stats" class="stats"></div>
+      <div id="map" class="map" role="img" aria-label="Map of restaurants"></div>
+
+      <div class="controls">
+        <input id="filter-text" type="search" placeholder="Filter by name, cuisine, or address">
+        <select id="filter-kind">
+          <option value="all">All types</option>
+          <option value="restaurant">Restaurants</option>
+          <option value="fast food">Fast food</option>
+        </select>
+        <select id="sort-by">
+          <option value="distance">Nearest to area center</option>
+          <option value="me">Nearest to me</option>
+          <option value="name">Name</option>
+          <option value="cuisine">Cuisine</option>
+          <option value="kind">Type</option>
+        </select>
+      </div>
+
+      <p id="visible-count" class="meta"></p>
+      <ol id="list" class="cards"></ol>
+      <button type="button" id="show-more" class="btn ghost show-more" hidden></button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Map data © OpenStreetMap contributors. Addresses, phones, and descriptions appear only when volunteers added them. Ratings are not available from OpenStreetMap.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>
